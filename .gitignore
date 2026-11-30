@@ -1,0 +1,34 @@
+# Upstream repository & compiled Linux 6.6 kernel (large files)
+eNetSTL/
+
+# QEMU/KVM virtual machine disk images & cloud-init ISOs
+vm/
+*.img
+*.qcow2
+*.raw
+*.iso
+
+# Compiled binaries, BPF objects & kernel modules
+bin/
+build/
+*.o
+*.ko
+*.a
+*.so
+*.so.*
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+
+# Logs & temporary files
+*.log
+*.tar.gz
+*.tar.xz
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+
+docs/
