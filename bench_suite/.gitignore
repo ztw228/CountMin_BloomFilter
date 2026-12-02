@@ -3,4 +3,4 @@ bin/
 *.ko
 __pycache__/
 *.pyc
-results/*.log
+results/

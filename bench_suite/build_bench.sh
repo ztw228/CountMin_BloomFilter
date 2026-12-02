@@ -47,6 +47,8 @@ echo "[2] Setting CMake whitelist for: ${EXP_LIST[*]}"
 mkdir -p "$ENETSTL_ROOT/cmake"
 printf "%s\n" "${EXP_LIST[@]}" > "$ENETSTL_ROOT/cmake/bpf_whitelist.txt"
 printf "%s\n" "${EXP_LIST[@]}" > "$ENETSTL_ROOT/cmake/c_whitelist.txt"
+# Force CMake reconfigure so updated whitelist is always picked up
+rm -f "$ENETSTL_ROOT/build/CMakeCache.txt"
 
 echo "[3] Building eBPF .o objects..."
 (cd "$ENETSTL_ROOT" && ./build.sh -DLOG_LEVEL=0 -DUSE_STATIC=ON)

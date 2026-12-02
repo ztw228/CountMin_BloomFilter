@@ -31,4 +31,7 @@ __pycache__/
 .vscode/
 .DS_Store
 
-docs/
+# Do not upload temporary benchmark outputs inside shared bench_suite
+bench_suite/results/
+
+self/
