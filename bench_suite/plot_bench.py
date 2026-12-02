@@ -57,8 +57,8 @@ def load_results(csv_path):
                 "std_mpps": float(row["std_mpps"]),
             }
 
-    # Prefer paper canonical order: eBPF, Kernel, eNetSTL, then any extra modes
-    preferred = ["eBPF", "Kernel", "eNetSTL"]
+    # Default logical order: NativeBPF -> eBPF -> eNetSTL -> Kernel, then any extra modes
+    preferred = ["NativeBPF", "eBPF", "eNetSTL", "Kernel"]
     ordered_modes = [m for m in preferred if m in modes_seen] + [
         m for m in modes_seen if m not in preferred
     ]
@@ -143,13 +143,14 @@ def _draw_panel_cairo(ctx, px, py, pw, ph, x_vals, ordered_modes, data,
     gw, gh = pw - ml - mr, ph - mt - mb
 
     palette = {
+        "NativeBPF": ((0.20, 0.62, 0.42), "\\"),
         "eBPF": ((0.28, 0.42, 0.62), "/"),
-        "Kernel": ((0.76, 0.27, 0.27), "\\"),
         "eNetSTL": ((0.88, 0.56, 0.05), "x"),
+        "Kernel": ((0.76, 0.27, 0.27), "\\"),
     }
     fallback_styles = [
-        ((0.20, 0.62, 0.42), "/"),
-        ((0.55, 0.35, 0.70), "\\"),
+        ((0.55, 0.35, 0.70), "/"),
+        ((0.40, 0.40, 0.40), "\\"),
     ]
     modes = []
     fi = 0
