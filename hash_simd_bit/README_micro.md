@@ -1,6 +1,10 @@
-# eNetSTL 擴充 API：`hash_simd_bit`（Bloom Filter 平行雜湊位元運算）
+# eNetSTL 擴充 API：`hash_simd_bit`（Phase 1：API 實作與單元件微基準）
 
 本資料夾依小組 **方案 1（`patches/` + `overlay/` + `apply.sh`）** 規範整理，補齊 EuroSys '25 論文 Table 2 列出但開源倉庫未實作的 **`hash_simd_bit`** API（基準上游 commit：`1399664`）。
+
+> **文件索引**：
+> - **Phase 1（本文件）**：`bpf_hash_simd_bit_{set,test}` kfunc 實作、單元驗證與單 API 純運算微基準（`results/phase1_micro/`）
+> - **Phase 2（獨立文件）**：[BLOOM_FILTER_NF.md](BLOOM_FILTER_NF.md) — 完整 XDP Bloom Filter NF（`NativeBPF` / `eBPF` / `eNetSTL` / `Kernel` 四模式對照，對應 `results/phase2_bloom_filter/`）
 
 ---
 
@@ -31,32 +35,42 @@ int  bpf_hash_simd_bit_test(const struct pkt_5tuple *buf, const void *mem,
 
 ```text
 hash_simd_bit/
-├── README.md
+├── README_micro.md                                            # Phase 1 文件：API 規格、單元測試與微基準
+├── BLOOM_FILTER_NF.md                                   # Phase 2 文件：完整 Bloom Filter NF（4 模式實測）
 ├── apply.sh                                             # 一鍵套用至 eNetSTL/
 ├── patches/
 │   └── 0001-register-hash-simd-bit.patch                # 修改 eNetSTL/src/LKMs/eNetSTL/module.c（僅 18 行 diff）
 ├── overlay/
 │   └── src/
-│       ├── LKMs/eNetSTL/ext_hash_simd_bit.h             # 新 API 實作本體（獨立標頭檔減少多人合併衝突）
-│       └── bpf_kern/test_hash_simd_bit/
-│           ├── test_hash_simd_bit.c                     # 層次 1 & 2：API 功能+位元一致+邊界單元測試
-│           ├── micro_hash_bit_ebpf.c                    # 層次 3：單 API 微基準（純 eBPF 軟體對照組 + noop）
-│           └── micro_hash_bit_enetstl.c                 # 層次 3：單 API 微基準（eNetSTL AVX2 kfunc）
+│       ├── LKMs/
+│       │   ├── eNetSTL/ext_hash_simd_bit.h              # 新 API 實作本體（獨立標頭檔減少多人合併衝突）
+│       │   └── exp_bf/                                  # Phase 2：Kernel LKM Bloom Filter（詳見 BLOOM_FILTER_NF.md）
+│       └── bpf_kern/
+│           ├── test_hash_simd_bit/
+│           │   ├── test_hash_simd_bit.c                 # 層次 1 & 2：API 功能+位元一致+邊界單元測試
+│           │   ├── micro_hash_bit_ebpf.c                # 層次 3：單 API 微基準（純 eBPF 軟體對照組 + noop）
+│           │   └── micro_hash_bit_enetstl.c             # 層次 3：單 API 微基準（eNetSTL AVX2 kfunc）
+│           └── exp_bf/                                  # Phase 2：4 模式完整 Bloom Filter NF（詳見 BLOOM_FILTER_NF.md）
 ├── configs/
-│   ├── micro_hash_simd_bit_set.conf                     # 層次 3 壓測設定（Set bits, k=2/4/6/8）
-│   └── micro_hash_simd_bit_test.conf                    # 層次 3 壓測設定（Lookup Hit, k=2/4/6/8）
+│   ├── micro_hash_simd_bit_set.conf                     # Phase 1：單 API Set bits 壓測設定（k=2/4/6/8）
+│   ├── micro_hash_simd_bit_test.conf                    # Phase 1：單 API Lookup Hit 壓測設定（k=2/4/6/8）
+│   ├── exp_bf_set.conf                                  # Phase 2：完整 Bloom Filter Insert 壓測設定（4 模式）
+│   └── exp_bf_test.conf                                 # Phase 2：完整 Bloom Filter Lookup Hit 壓測設定（4 模式）
 └── results/
-    ├── test1_2.png                                      # 層次 1 & 2 功能驗證截圖（初版，retval=2 PASS）
-    ├── test1_2-fixed.png                                # 層次 1 & 2 功能驗證截圖（test-before-set 優化後重驗 PASS）
-    ├── test3-3.png                                      # 空迴圈基準截圖（xdp_baseline_noop = 7.00 ns）
-    ├── micro_hash_simd_bit_set_std.csv                  # 層次 3 Set bits 實測數據
-    ├── micro_hash_simd_bit_set_std_comparison.png       # 層次 3 Set bits 雙圖對照
-    ├── micro_hash_simd_bit_set_std_throughput.png       # 層次 3 Set bits 吞吐量圖
-    ├── micro_hash_simd_bit_set_std_processing_time.png  # 層次 3 Set bits 每包耗時圖
-    ├── micro_hash_simd_bit_test_std.csv                 # 層次 3 Lookup Hit 實測數據
-    ├── micro_hash_simd_bit_test_std_comparison.png      # 層次 3 Lookup Hit 雙圖對照
-    ├── micro_hash_simd_bit_test_std_throughput.png      # 層次 3 Lookup Hit 吞吐量圖
-    └── micro_hash_simd_bit_test_std_processing_time.png # 層次 3 Lookup Hit 每包耗時圖
+    ├── phase1_micro/                                    # Phase 1 實驗結果（單 API 微基準）
+    │   ├── micro_hash_simd_bit_set_std.csv
+    │   ├── micro_hash_simd_bit_set_std_comparison.png
+    │   ├── micro_hash_simd_bit_set_std_throughput.png
+    │   ├── micro_hash_simd_bit_set_std_processing_time.png
+    │   ├── micro_hash_simd_bit_test_std.csv
+    │   ├── micro_hash_simd_bit_test_std_comparison.png
+    │   ├── micro_hash_simd_bit_test_std_throughput.png
+    │   └── micro_hash_simd_bit_test_std_processing_time.png
+    └── phase2_bloom_filter/                             # Phase 2 實驗結果（4 模式完整 Bloom Filter NF）
+        ├── exp_bf_set_std.csv
+        ├── exp_bf_set_std_{comparison,throughput,processing_time}.png
+        ├── exp_bf_test_std.csv
+        └── exp_bf_test_std_{comparison,throughput,processing_time}.png
 ```
 
 ---
@@ -162,31 +176,27 @@ python3 bench_suite/plot_bench.py \
 - **功能、位元一致性與安全邊界測試**：`test_hash_simd_bit.o` 一次通過全部 5 項檢查（`rx_delta=1`, `retval=2 [XDP_PASS]`），`insmod`/`rmmod` 無任何核心錯誤。
 - **固定底噪基準（`xdp_baseline_noop`）**：**`7.00 ± 0.00 ns/pkt`**（`142.86 Mpps`），用於下方扣除固定開銷以估算純演算法耗時。
 
-![Level 1 & 2 API Unit Test](results/test1_2.png)
-
-![Baseline No-op](results/test3-3.png)
-
 ### 5.2 層次 3：Lookup Hit（`bpf_hash_simd_bit_test`）實測結果
 
 | Hash 數 $k$ | 純 eBPF（總耗時 / 扣底純演算法） | eNetSTL AVX2（總耗時 / 扣底純演算法） | 總吞吐量提升 | 純演算法加速比 |
-| :---: | :---: | :---: | :---: | :---: |
-| **2** | 16.00 ± 0.00 ns（9.00 ns） | 17.00 ± 0.00 ns（10.00 ns） | -5.9% | 0.90× |
-| **4** | 26.60 ± 0.55 ns（19.60 ns） | **18.80 ± 0.45 ns（11.80 ns）** | **+41.5%** | **1.66×** |
-| **6** | 34.00 ± 0.00 ns（27.00 ns） | **19.40 ± 0.55 ns（12.40 ns）** | **+75.3%** | **2.18×** |
-| **8** | 45.00 ± 0.71 ns（38.00 ns） | **21.80 ± 0.45 ns（14.80 ns）** | **+106.4%** | **2.57×** |
+| :---------: | :------------------------------: | :-----------------------------------: | :----------: | :------------: |
+|    **2**    |    16.00 ± 0.00 ns（9.00 ns）    |      17.00 ± 0.00 ns（10.00 ns）      |    -5.9%     |     0.90×      |
+|    **4**    |   26.60 ± 0.55 ns（19.60 ns）    |    **18.80 ± 0.45 ns（11.80 ns）**    |  **+41.5%**  |   **1.66×**    |
+|    **6**    |   34.00 ± 0.00 ns（27.00 ns）    |    **19.40 ± 0.55 ns（12.40 ns）**    |  **+75.3%**  |   **2.18×**    |
+|    **8**    |   45.00 ± 0.71 ns（38.00 ns）    |    **21.80 ± 0.45 ns（14.80 ns）**    | **+106.4%**  |   **2.57×**    |
 
-![Lookup Hit Microbenchmark](results/micro_hash_simd_bit_test_std_comparison.png)
+![Lookup Hit Microbenchmark](results/phase1_micro/micro_hash_simd_bit_test_std_comparison.png)
 
 ### 5.3 層次 3：Set Bits（`bpf_hash_simd_bit_set`）實測與優化前後對比
 
 | Hash 數 $k$ | 優化前 eNetSTL<br>（無條件寫入） | **優化後 eNetSTL**<br>（test-before-set，總 / 純演算法） | 優化後純 eBPF<br>（test-before-set，總 / 純演算法） | 優化後總吞吐量提升 | 純演算法加速比 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **2** | 23.80 ns | **16.40 ± 0.55 ns**（9.40 ns） | 16.20 ± 0.45 ns（9.20 ns） | -1.2% | 0.98× |
-| **4** | 29.80 ns | **18.80 ± 0.45 ns**（11.80 ns） | 27.20 ± 0.84 ns（20.20 ns） | **+44.7%** | **1.71×** |
-| **6** | 35.60 ns | **20.60 ± 0.55 ns**（13.60 ns） | 36.00 ± 0.00 ns（29.00 ns） | **+74.8%** | **2.13×** |
-| **8** | 30.00 ns | **24.80 ± 0.84 ns**（17.80 ns） | 45.20 ± 1.10 ns（38.20 ns） | **+82.4%** | **2.15×** |
+| :---------: | :------------------------------: | :------------------------------------------------------: | :-------------------------------------------------: | :----------------: | :------------: |
+|    **2**    |             23.80 ns             |              **16.40 ± 0.55 ns**（9.40 ns）              |             16.20 ± 0.45 ns（9.20 ns）              |       -1.2%        |     0.98×      |
+|    **4**    |             29.80 ns             |             **18.80 ± 0.45 ns**（11.80 ns）              |             27.20 ± 0.84 ns（20.20 ns）             |     **+44.7%**     |   **1.71×**    |
+|    **6**    |             35.60 ns             |             **20.60 ± 0.55 ns**（13.60 ns）              |             36.00 ± 0.00 ns（29.00 ns）             |     **+74.8%**     |   **2.13×**    |
+|    **8**    |             30.00 ns             |             **24.80 ± 0.84 ns**（17.80 ns）              |             45.20 ± 1.10 ns（38.20 ns）             |     **+82.4%**     |   **2.15×**    |
 
-![Set Bits Microbenchmark](results/micro_hash_simd_bit_set_std_comparison.png)
+![Set Bits Microbenchmark](results/phase1_micro/micro_hash_simd_bit_set_std_comparison.png)
 
 ### 5.4 關鍵發現與兩項深度驗證
 
