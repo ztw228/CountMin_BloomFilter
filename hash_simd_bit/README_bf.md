@@ -1,6 +1,6 @@
 # Bloom Filter NF 端對端實作與四模式效能評估（Phase 2：`exp_bf`）
 
-本文件記錄將 [Phase 1（`hash_simd_bit` API）](README.md) 整合進完整 XDP **Bloom Filter Network Function（`exp_bf`）** 的實作設計、編譯驗證步驟與實測分析。本實驗對齊論文 `exp5`（Count-min Sketch）的評估標準，進一步加入 **Linux 6.6 原生內建 `BPF_MAP_TYPE_BLOOM_FILTER`**，完成 **四模式（`NativeBPF` / `eBPF` / `eNetSTL` / `Kernel`）** 跨雜湊數 $k \in \{2, 4, 6, 8\}$、涵蓋 **Insert（Set Bits）** 與 **Lookup Hit（Test Bits）** 兩條熱路徑的端對端壓測。
+本文件記錄將 [Phase 1（`hash_simd_bit` API）](README_micro.md) 整合進完整 XDP **Bloom Filter Network Function（`exp_bf`）** 的實作設計、編譯驗證步驟與實測分析。本實驗對齊論文 `exp5`（Count-min Sketch）的評估標準，進一步加入 **Linux 6.6 原生內建 `BPF_MAP_TYPE_BLOOM_FILTER`**，完成 **四模式（`NativeBPF` / `eBPF` / `eNetSTL` / `Kernel`）** 跨雜湊數 $k \in \{2, 4, 6, 8\}$、涵蓋 **Insert（Set Bits）** 與 **Lookup Hit（Test Bits）** 兩條熱路徑的端對端壓測。
 
 ---
 
@@ -35,7 +35,8 @@
 
 ```text
 hash_simd_bit/
-├── README_bf.md                                   # 本文件
+├── README_bf.md                                         # 本文件
+├── README_micro.md                                      # Phase 1 文件：hash_simd_bit API 規格與微基準
 ├── overlay/src/
 │   ├── bpf_kern/exp_bf/
 │   │   ├── bf_config.h                                  # 共用參數（8 KB bitmap、8 組質數 seeds、bf_state）

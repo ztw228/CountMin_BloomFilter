@@ -4,7 +4,7 @@
 
 > **文件索引**：
 > - **Phase 1（本文件）**：`bpf_hash_simd_bit_{set,test}` kfunc 實作、單元驗證與單 API 純運算微基準（`results/phase1_micro/`）
-> - **Phase 2（獨立文件）**：[BLOOM_FILTER_NF.md](BLOOM_FILTER_NF.md) — 完整 XDP Bloom Filter NF（`NativeBPF` / `eBPF` / `eNetSTL` / `Kernel` 四模式對照，對應 `results/phase2_bloom_filter/`）
+> - **Phase 2（獨立文件）**：[README_bf.md](README_bf.md) — 完整 XDP Bloom Filter NF（`NativeBPF` / `eBPF` / `eNetSTL` / `Kernel` 四模式對照，對應 `results/phase2_bloom_filter/`）
 
 ---
 
@@ -35,8 +35,8 @@ int  bpf_hash_simd_bit_test(const struct pkt_5tuple *buf, const void *mem,
 
 ```text
 hash_simd_bit/
-├── README_micro.md                                            # Phase 1 文件：API 規格、單元測試與微基準
-├── BLOOM_FILTER_NF.md                                   # Phase 2 文件：完整 Bloom Filter NF（4 模式實測）
+├── README_micro.md                                      # Phase 1 文件：API 規格、單元測試與微基準
+├── README_bf.md                                         # Phase 2 文件：完整 Bloom Filter NF（4 模式實測）
 ├── apply.sh                                             # 一鍵套用至 eNetSTL/
 ├── patches/
 │   └── 0001-register-hash-simd-bit.patch                # 修改 eNetSTL/src/LKMs/eNetSTL/module.c（僅 18 行 diff）
@@ -44,13 +44,13 @@ hash_simd_bit/
 │   └── src/
 │       ├── LKMs/
 │       │   ├── eNetSTL/ext_hash_simd_bit.h              # 新 API 實作本體（獨立標頭檔減少多人合併衝突）
-│       │   └── exp_bf/                                  # Phase 2：Kernel LKM Bloom Filter（詳見 BLOOM_FILTER_NF.md）
+│       │   └── exp_bf/                                  # Phase 2：Kernel LKM Bloom Filter（詳見 README_bf.md）
 │       └── bpf_kern/
 │           ├── test_hash_simd_bit/
 │           │   ├── test_hash_simd_bit.c                 # 層次 1 & 2：API 功能+位元一致+邊界單元測試
 │           │   ├── micro_hash_bit_ebpf.c                # 層次 3：單 API 微基準（純 eBPF 軟體對照組 + noop）
 │           │   └── micro_hash_bit_enetstl.c             # 層次 3：單 API 微基準（eNetSTL AVX2 kfunc）
-│           └── exp_bf/                                  # Phase 2：4 模式完整 Bloom Filter NF（詳見 BLOOM_FILTER_NF.md）
+│           └── exp_bf/                                  # Phase 2：4 模式完整 Bloom Filter NF（詳見 README_bf.md）
 ├── configs/
 │   ├── micro_hash_simd_bit_set.conf                     # Phase 1：單 API Set bits 壓測設定（k=2/4/6/8）
 │   ├── micro_hash_simd_bit_test.conf                    # Phase 1：單 API Lookup Hit 壓測設定（k=2/4/6/8）
