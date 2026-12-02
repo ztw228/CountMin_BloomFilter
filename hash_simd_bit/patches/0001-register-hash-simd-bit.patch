@@ -1,0 +1,43 @@
+diff --git a/src/LKMs/eNetSTL/module.c b/src/LKMs/eNetSTL/module.c
+index 612a405..def0b34 100644
+--- a/src/LKMs/eNetSTL/module.c
++++ b/src/LKMs/eNetSTL/module.c
+@@ -11,6 +11,7 @@
+ #include "crc.h"
+ #include "xxhash_simd.h"
+ #include "hash_alg_post.h"
++#include "ext_hash_simd_bit.h"
+ #include "cmp_alg.h"
+ #include "bkt_list.h"
+ #include "geo_sampling.h"
+@@ -52,6 +53,21 @@ __bpf_kfunc void bpf_hash_smid_cnt_u32(const struct pkt_5tuple *buf, void *mem,
+ }
+ EXPORT_SYMBOL_GPL(bpf_hash_smid_cnt_u32);
+ 
++__bpf_kfunc void bpf_hash_simd_bit_set(const struct pkt_5tuple *buf, void *mem,
++				       u64 size__sz, u32 hash_num)
++{
++	hash_simd_bit_set(buf, mem, size__sz, hash_num);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit_set);
++
++__bpf_kfunc int bpf_hash_simd_bit_test(const struct pkt_5tuple *buf,
++				       const void *mem, u64 size__sz,
++				       u32 hash_num)
++{
++	return hash_simd_bit_test(buf, mem, size__sz, hash_num);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit_test);
++
+ /*library of hashes*/
+ __bpf_kfunc uint32_t bpf_crc32c_sse(const void *data, uint32_t data__sz,
+ 				    uint32_t init_val)
+@@ -132,6 +148,8 @@ EXPORT_SYMBOL_GPL(bpf_bktlist_push_back);
+ BTF_SET8_START(eNetSTL_kfunc_ids)
+ BTF_ID_FLAGS(func, bpf_crc32c_sse)
+ BTF_ID_FLAGS(func, bpf_hash_smid_cnt_u32)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit_set)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit_test)
+ BTF_ID_FLAGS(func, bpf_k16_cmp_eq)
+ BTF_ID_FLAGS(func, bpf__find_mask_u16_avx)
+ BTF_ID_FLAGS(func, bpf_find_u16_avx)
