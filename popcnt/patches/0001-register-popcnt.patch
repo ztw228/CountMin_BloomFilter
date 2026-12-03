@@ -1,0 +1,47 @@
+diff --git a/src/LKMs/eNetSTL/module.c b/src/LKMs/eNetSTL/module.c
+index 612a405..4b60f29 100644
+--- a/src/LKMs/eNetSTL/module.c
++++ b/src/LKMs/eNetSTL/module.c
+@@ -12,6 +12,7 @@
+ #include "xxhash_simd.h"
+ #include "hash_alg_post.h"
+ #include "cmp_alg.h"
++#include "ext_popcnt.h"
+ #include "bkt_list.h"
+ #include "geo_sampling.h"
+ 
+@@ -88,6 +89,24 @@ __bpf_kfunc u64 bpf_ffs(u64 val)
+ }
+ EXPORT_SYMBOL_GPL(bpf_ffs);
+ 
++__bpf_kfunc u32 bpf_popcnt_u32(u32 val)
++{
++	return popcnt_u32(val);
++}
++EXPORT_SYMBOL_GPL(bpf_popcnt_u32);
++
++__bpf_kfunc u32 bpf_popcnt_u64(u64 val)
++{
++	return popcnt_u64(val);
++}
++EXPORT_SYMBOL_GPL(bpf_popcnt_u64);
++
++__bpf_kfunc int bpf_popcnt_mem(const void *mem, u64 size__sz)
++{
++	return popcnt_mem(mem, size__sz);
++}
++EXPORT_SYMBOL_GPL(bpf_popcnt_mem);
++
+ struct bpf_bkt_list {
+ 	int fd;
+ };
+@@ -139,6 +158,9 @@ BTF_ID_FLAGS(func, bpf_crc32_hash)
+ BTF_ID_FLAGS(func, bpf_htss_sig_cmp)
+ BTF_ID_FLAGS(func, bpf_tzcnt_u32)
+ BTF_ID_FLAGS(func, bpf_ffs)
++BTF_ID_FLAGS(func, bpf_popcnt_u32)
++BTF_ID_FLAGS(func, bpf_popcnt_u64)
++BTF_ID_FLAGS(func, bpf_popcnt_mem)
+ BTF_ID_FLAGS(func, bpf_bktlist_new, KF_ACQUIRE | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_bktlist_free, KF_RELEASE)
+ BTF_ID_FLAGS(func, bpf_bktlist_pop_front)

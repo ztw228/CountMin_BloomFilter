@@ -1,0 +1,9 @@
+x_val,mode,obj_path,bench_mode,mean_ns,std_ns,mean_mpps,std_mpps,retval
+64,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_ebpf.o,std,14.40,0.55,69.52,2.61,1
+64,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_enetstl.o,std,10.00,0.00,100.00,0.00,1
+256,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_ebpf.o,std,50.20,1.10,19.93,0.44,1
+256,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_enetstl.o,std,13.00,0.00,76.92,0.00,1
+1024,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_ebpf.o,std,180.80,2.39,5.53,0.07,1
+1024,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_enetstl.o,std,24.00,0.71,41.70,1.23,1
+4096,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_ebpf.o,std,685.20,4.44,1.46,0.01,1
+4096,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_popcnt_enetstl.o,std,72.20,0.45,13.85,0.09,1
