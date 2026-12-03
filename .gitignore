@@ -1,8 +1,8 @@
-# Upstream repository & compiled Linux 6.6 kernel (large files)
-eNetSTL/
+# Upstream repository & compiled Linux 6.6 kernel (large files; root-anchored so */overlay/src/LKMs/eNetSTL/ is NOT ignored)
+/eNetSTL/
 
 # QEMU/KVM virtual machine disk images & cloud-init ISOs
-vm/
+/vm/
 *.img
 *.qcow2
 *.raw
@@ -34,4 +34,4 @@ __pycache__/
 # Do not upload temporary benchmark outputs inside shared bench_suite
 bench_suite/results/
 
-self/
+/self/
