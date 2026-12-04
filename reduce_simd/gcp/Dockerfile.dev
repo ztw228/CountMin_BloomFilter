@@ -1,0 +1,21 @@
+# 以作者的映像為基礎（clang-14/15、rustc 1.71.1、bpftool），補上編 Linux 6.6 需要的東西
+FROM chonepieceyb/enetstl:v0.1
+
+RUN apt-get update && apt-get install -y flex bison bc libssl-dev libdw-dev cpio rsync cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+# Linux 6.6 規定：同時開 CONFIG_RUST 與 CONFIG_DEBUG_INFO_BTF 需要 pahole >= 1.24
+# （Ubuntu 22.04 內建的版本太舊），所以從原始碼裝 1.24（GitHub 鏡像沒有 v1.25 tag）
+RUN git clone --depth 1 --recurse-submodules -b v1.24 https://github.com/acmel/dwarves.git /tmp/dwarves \
+    && cmake -S /tmp/dwarves -B /tmp/dwarves/build -D__LIB=lib -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && make -C /tmp/dwarves/build -j"$(nproc)" install \
+    && ldconfig && rm -rf /tmp/dwarves
+
+# Kbuild LLVM=1 需要不帶版本號的 llvm 工具名稱
+RUN for t in llvm-ar llvm-nm llvm-strip llvm-objdump llvm-readelf llvm-objcopy; do \
+      [ -e /usr/bin/$t ] || ln -s /usr/bin/${t}-14 /usr/bin/$t; done
+
+# Rust for Linux 6.6：rustc 1.71.1 + rust-src + bindgen 0.65.1
+ENV PATH=/root/.cargo/bin:$PATH
+RUN rustup default 1.71.1 && rustup component add rust-src \
+    && cargo install --locked bindgen-cli --version 0.65.1
