@@ -1,0 +1,13 @@
+x_val,mode,obj_path,bench_mode,mean_ns,std_ns,mean_mpps,std_mpps,retval
+2,eBPF,/mnt/enetstl/install/bpf_kern_objs/ebpf_sk_cm_2.o,std,32.00,0.00,31.25,0.00,1
+2,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/enetstl_sk_cm_2.o,std,19.00,0.00,52.63,0.00,1
+2,Kernel,/mnt/enetstl/install/bpf_kern_objs/lkm_sk_cm.o,std,18.00,0.00,55.56,0.00,1
+4,eBPF,/mnt/enetstl/install/bpf_kern_objs/ebpf_sk_cm_4.o,std,30.00,0.00,33.33,0.00,1
+4,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/enetstl_sk_cm_4.o,std,37.00,0.00,27.03,0.00,1
+4,Kernel,/mnt/enetstl/install/bpf_kern_objs/lkm_sk_cm.o,std,38.00,0.00,26.32,0.00,1
+6,eBPF,/mnt/enetstl/install/bpf_kern_objs/ebpf_sk_cm_6.o,std,46.40,0.55,21.55,0.25,1
+6,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/enetstl_sk_cm_6.o,std,37.00,0.00,27.03,0.00,1
+6,Kernel,/mnt/enetstl/install/bpf_kern_objs/lkm_sk_cm.o,std,40.00,0.00,25.00,0.00,1
+8,eBPF,/mnt/enetstl/install/bpf_kern_objs/ebpf_sk_cm_8.o,std,58.20,0.45,17.18,0.13,1
+8,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/enetstl_sk_cm_8.o,std,37.00,0.00,27.03,0.00,1
+8,Kernel,/mnt/enetstl/install/bpf_kern_objs/lkm_sk_cm.o,std,40.00,0.00,25.00,0.00,1

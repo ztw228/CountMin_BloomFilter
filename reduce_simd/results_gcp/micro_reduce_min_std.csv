@@ -1,0 +1,15 @@
+x_val,mode,obj_path,bench_mode,mean_ns,std_ns,mean_mpps,std_mpps,retval
+8,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,11.20,0.45,89.39,3.39,1
+8,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,12.00,0.00,83.33,0.00,1
+16,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,30.60,0.55,32.69,0.59,1
+16,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,13.00,0.00,76.92,0.00,1
+32,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,46.60,0.55,21.46,0.25,1
+32,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,15.00,0.00,66.67,0.00,1
+64,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,104.20,0.45,9.60,0.04,1
+64,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,18.00,0.00,55.56,0.00,1
+128,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,164.00,0.00,6.10,0.00,1
+128,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,26.00,0.00,38.46,0.00,1
+256,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,334.60,0.55,2.99,0.00,1
+256,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,37.00,0.00,27.03,0.00,1
+1024,eBPF,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_ebpf.o,std,1599.60,6.31,0.63,0.00,1
+1024,eNetSTL,/mnt/enetstl/install/bpf_kern_objs/micro_reduce_enetstl.o,std,122.00,0.00,8.20,0.00,1
