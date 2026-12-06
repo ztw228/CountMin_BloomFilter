@@ -1,0 +1,92 @@
+diff --git a/src/LKMs/eNetSTL/Makefile b/src/LKMs/eNetSTL/Makefile
+index 4a1e002..7758910 100644
+--- a/src/LKMs/eNetSTL/Makefile
++++ b/src/LKMs/eNetSTL/Makefile
+@@ -9,6 +9,8 @@ ${OBJ_NAME}-objs := module.o
+ ${OBJ_NAME}-objs += bkt_list.o
+ ${OBJ_NAME}-objs += bkt_list_rust.o
+ ${OBJ_NAME}-objs += geo_sampling.o
++${OBJ_NAME}-objs += hsb_avx2.o
++${OBJ_NAME}-objs += hsc_avx2.o
+ 
+ 
+ ifeq ($(LLVM),1)
+diff --git a/src/LKMs/eNetSTL/hsb_avx2.c b/src/LKMs/eNetSTL/hsb_avx2.c
+new file mode 100644
+index 0000000..9daa5af
+--- /dev/null
++++ b/src/LKMs/eNetSTL/hsb_avx2.c
+@@ -0,0 +1,3 @@
++// SPDX-License-Identifier: GPL-2.0
++/* AVX2 kernel of hash_simd_bit; the source lives in ../enetstl_hash_simd_bit */
++#include "../enetstl_hash_simd_bit/hsb_avx2.c"
+diff --git a/src/LKMs/eNetSTL/hsc_avx2.c b/src/LKMs/eNetSTL/hsc_avx2.c
+new file mode 100644
+index 0000000..def154c
+--- /dev/null
++++ b/src/LKMs/eNetSTL/hsc_avx2.c
+@@ -0,0 +1,3 @@
++// SPDX-License-Identifier: GPL-2.0
++/* AVX2 probe of hash_simd_comp; the source lives in ../enetstl_hash_simd_comp */
++#include "../enetstl_hash_simd_comp/hsc_avx2.c"
+diff --git a/src/LKMs/eNetSTL/module.c b/src/LKMs/eNetSTL/module.c
+index 612a405..23f3c62 100644
+--- a/src/LKMs/eNetSTL/module.c
++++ b/src/LKMs/eNetSTL/module.c
+@@ -14,6 +14,8 @@
+ #include "cmp_alg.h"
+ #include "bkt_list.h"
+ #include "geo_sampling.h"
++#include "../enetstl_hash_simd_bit/hash_simd_bit_core.h"
++#include "../enetstl_hash_simd_comp/hash_simd_comp_core.h"
+ 
+ #define ADAPT_COUNTMIN 1
+ 
+@@ -52,6 +54,38 @@ __bpf_kfunc void bpf_hash_smid_cnt_u32(const struct pkt_5tuple *buf, void *mem,
+ }
+ EXPORT_SYMBOL_GPL(bpf_hash_smid_cnt_u32);
+ 
++/*
++ * hash_simd_bit: k XXH32 hashes with AVX2 + set/test of the k bits of a
++ * Bloom filter bitmap. Implemented from the paper's description (Table 2,
++ * Shared behavior 2); see src/LKMs/enetstl_hash_simd_bit/ for the
++ * standalone module, unit test and documentation.
++ * nr_hash_op = BLOOM_HASH_OP(k, op) (5-argument limit of BPF calls).
++ */
++__bpf_kfunc int bpf_hash_simd_bit(const void *key, u32 key__sz, void *bitmap,
++				  u32 bitmap__sz, u32 nr_hash_op)
++{
++	return hsb_run_packed(key, key__sz, bitmap, bitmap__sz, nr_hash_op,
++			      HSB_MODE_SIMD);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit);
++
++/*
++ * hash_simd_comp: d-ary cuckoo probe. One AVX2 batch computes the d
++ * candidate slots and the key signature, a gather + compare checks the d
++ * slot signatures in parallel, matches are confirmed with a full-key
++ * compare; INSERT claims the first empty candidate or names a victim.
++ * Implemented from the paper's description (Table 2, Shared behavior 2,
++ * "comparing after hashing"); see src/LKMs/enetstl_hash_simd_comp/.
++ * arg = HSC_ARG(d, op, kick, slot_sz) (5-argument limit of BPF calls).
++ */
++__bpf_kfunc int bpf_hash_simd_comp(const void *key, u32 key__sz, void *table,
++				   u32 table__sz, u32 arg)
++{
++	return hsc_run_packed(key, key__sz, table, table__sz, arg,
++			      HSC_MODE_SIMD);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_comp);
++
+ /*library of hashes*/
+ __bpf_kfunc uint32_t bpf_crc32c_sse(const void *data, uint32_t data__sz,
+ 				    uint32_t init_val)
+@@ -132,6 +166,8 @@ EXPORT_SYMBOL_GPL(bpf_bktlist_push_back);
+ BTF_SET8_START(eNetSTL_kfunc_ids)
+ BTF_ID_FLAGS(func, bpf_crc32c_sse)
+ BTF_ID_FLAGS(func, bpf_hash_smid_cnt_u32)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit)
++BTF_ID_FLAGS(func, bpf_hash_simd_comp)
+ BTF_ID_FLAGS(func, bpf_k16_cmp_eq)
+ BTF_ID_FLAGS(func, bpf__find_mask_u16_avx)
+ BTF_ID_FLAGS(func, bpf_find_u16_avx)
