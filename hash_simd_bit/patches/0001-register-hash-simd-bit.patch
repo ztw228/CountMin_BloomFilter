@@ -1,0 +1,73 @@
+diff --git a/src/LKMs/eNetSTL/module.c b/src/LKMs/eNetSTL/module.c
+index 612a405..8304f20 100644
+--- a/src/LKMs/eNetSTL/module.c
++++ b/src/LKMs/eNetSTL/module.c
+@@ -16,6 +16,7 @@
+ #include "geo_sampling.h"
+ 
+ #define ADAPT_COUNTMIN 1
++#include "ext_hash_simd_bit.h"
+ 
+ extern int register_btf_kfunc_id_set(enum bpf_prog_type prog_type,
+ 				     const struct btf_kfunc_id_set *kset);
+@@ -52,6 +53,49 @@ __bpf_kfunc void bpf_hash_smid_cnt_u32(const struct pkt_5tuple *buf, void *mem,
+ }
+ EXPORT_SYMBOL_GPL(bpf_hash_smid_cnt_u32);
+ 
++/* hash_simd_bit: AVX2 k-hash Bloom bit set / test (see ext_hash_simd_bit.h).
++ * bitmap__sz is in bytes (power of two, 4 .. 1 MiB), hash_num is k (1..8).
++ * set returns #bits newly set, test returns 1 (maybe present) / 0 (absent);
++ * both return ~0U on invalid arguments. */
++__bpf_kfunc u32 bpf_hash_simd_bit_set(const struct pkt_5tuple *buf,
++				      void *bitmap, u32 bitmap__sz,
++				      u32 hash_num)
++{
++	return hash_simd_bit_set(buf, &SEEDS_VEC, (u32 *)bitmap, bitmap__sz,
++				 hash_num);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit_set);
++
++__bpf_kfunc u32 bpf_hash_simd_bit_test(const struct pkt_5tuple *buf,
++				       const void *bitmap, u32 bitmap__sz,
++				       u32 hash_num)
++{
++	return hash_simd_bit_test(buf, &SEEDS_VEC, (const u32 *)bitmap,
++				  bitmap__sz, hash_num);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit_test);
++
++/* same as bpf_hash_simd_bit_test, scalar loads + early exit, no gather */
++__bpf_kfunc u32 bpf_hash_simd_bit_test_scalar(const struct pkt_5tuple *buf,
++					      const void *bitmap,
++					      u32 bitmap__sz, u32 hash_num)
++{
++	return hash_simd_bit_test_scalar(buf, &SEEDS_VEC, (const u32 *)bitmap,
++					 bitmap__sz, hash_num);
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_bit_test_scalar);
++
++/* ablation helper: only the 8 SIMD hashes, bit work left to BPF */
++__bpf_kfunc int bpf_hash_simd_u32x8(const struct pkt_5tuple *buf, void *out,
++				    u32 out__sz)
++{
++	if (unlikely(out__sz < 32))
++		return -EINVAL;
++	hash_simd_u32x8(buf, &SEEDS_VEC, (u32 *)out);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(bpf_hash_simd_u32x8);
++
+ /*library of hashes*/
+ __bpf_kfunc uint32_t bpf_crc32c_sse(const void *data, uint32_t data__sz,
+ 				    uint32_t init_val)
+@@ -132,6 +176,10 @@ EXPORT_SYMBOL_GPL(bpf_bktlist_push_back);
+ BTF_SET8_START(eNetSTL_kfunc_ids)
+ BTF_ID_FLAGS(func, bpf_crc32c_sse)
+ BTF_ID_FLAGS(func, bpf_hash_smid_cnt_u32)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit_set)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit_test)
++BTF_ID_FLAGS(func, bpf_hash_simd_bit_test_scalar)
++BTF_ID_FLAGS(func, bpf_hash_simd_u32x8)
+ BTF_ID_FLAGS(func, bpf_k16_cmp_eq)
+ BTF_ID_FLAGS(func, bpf__find_mask_u16_avx)
+ BTF_ID_FLAGS(func, bpf_find_u16_avx)

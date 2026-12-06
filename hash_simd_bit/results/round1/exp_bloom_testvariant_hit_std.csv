@@ -1,0 +1,17 @@
+x_val,mode,obj_path,bench_mode,mean_ns,std_ns,mean_mpps,std_mpps,retval
+2,eBPF,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/ebpf_bf.o,std,12.80,0.84,78.39,5.04,1
+2,eNetSTL,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,33.40,1.14,29.97,1.02,1
+2,eNetSTL-scalartest,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,24.20,1.48,41.45,2.61,1
+2,eNetSTL-hashonly,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,23.80,0.84,42.06,1.46,1
+4,eBPF,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/ebpf_bf.o,std,19.00,0.71,52.69,1.97,1
+4,eNetSTL,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,30.40,0.89,32.92,0.99,1
+4,eNetSTL-scalartest,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,23.80,1.48,42.15,2.59,1
+4,eNetSTL-hashonly,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,24.40,1.14,41.05,1.90,1
+6,eBPF,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/ebpf_bf.o,std,26.40,1.14,37.93,1.62,1
+6,eNetSTL,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,30.40,1.34,32.95,1.46,1
+6,eNetSTL-scalartest,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,27.20,0.45,36.77,0.59,1
+6,eNetSTL-hashonly,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,29.40,1.52,34.08,1.67,1
+8,eBPF,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/ebpf_bf.o,std,35.40,1.14,28.27,0.90,1
+8,eNetSTL,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,29.40,1.34,34.07,1.56,1
+8,eNetSTL-scalartest,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,28.40,1.34,35.27,1.68,1
+8,eNetSTL-hashonly,/home/ubuntu/work/eNetSTL/install/bpf_kern_objs/enetstl_bf.o,std,26.80,0.84,37.34,1.16,1

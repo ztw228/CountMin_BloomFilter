@@ -1,0 +1,17 @@
+x_val,mode,obj_path,bench_mode,mean_ns,std_ns,mean_mpps,std_mpps,retval
+2,eBPF,-,std,12.20,0.53,82.07,3.49,1
+2,eNetSTL,-,std,30.80,2.25,32.58,2.29,1
+2,eNetSTL-scalartest,-,std,23.47,0.64,42.63,1.15,1
+2,eNetSTL-hashonly,-,std,23.40,0.53,42.75,0.98,1
+4,eBPF,-,std,19.53,0.92,51.27,2.36,1
+4,eNetSTL,-,std,30.67,1.03,32.63,1.08,1
+4,eNetSTL-scalartest,-,std,23.33,0.64,42.88,1.20,1
+4,eNetSTL-hashonly,-,std,24.13,0.46,41.45,0.80,1
+6,eBPF,-,std,26.27,0.23,38.07,0.34,1
+6,eNetSTL,-,std,30.40,0.20,32.90,0.22,1
+6,eNetSTL-scalartest,-,std,27.07,0.42,36.95,0.57,1
+6,eNetSTL-hashonly,-,std,27.80,1.40,36.03,1.77,1
+8,eBPF,-,std,34.13,1.14,29.32,0.96,1
+8,eNetSTL,-,std,29.93,1.10,33.44,1.21,1
+8,eNetSTL-scalartest,-,std,28.20,0.20,35.46,0.25,1
+8,eNetSTL-hashonly,-,std,27.00,0.35,37.04,0.47,1
