@@ -1,0 +1,17 @@
+make -C /home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp
+make[1]: Entering directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+make -C /lib/modules/7.0.0-38-generic/build M=/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp modules
+make[2]: Entering directory '/usr/src/linux-headers-7.0.0-38-generic'
+make[3]: Entering directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make[3]: Leaving directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+make[2]: Leaving directory '/usr/src/linux-headers-7.0.0-38-generic'
+make[1]: Leaving directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+make -C /home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp test/test_hash_simd_comp
+make[1]: Entering directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+make[1]: 'test/test_hash_simd_comp' is up to date.
+make[1]: Leaving directory '/home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp'
+sudo rmmod enetstl_hash_simd_comp 2>/dev/null
+sudo insmod /home/user/Desktop/eNetSTL/src/LKMs/enetstl_hash_simd_comp/enetstl_hash_simd_comp.ko expose_bench=1

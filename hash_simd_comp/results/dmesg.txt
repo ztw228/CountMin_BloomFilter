@@ -1,0 +1,3 @@
+[17692.831799] enetstl_hash_simd_comp: loaded (bench kfuncs EXPOSED)
+[17812.379172] enetstl_hash_simd_comp: unloaded
+[17812.444068] enetstl_hash_simd_comp: loaded (bench kfuncs EXPOSED)

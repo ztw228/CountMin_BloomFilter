@@ -1,0 +1,126 @@
+[ref] d=2 slots=2^12 n=1638 kicks=515 dropped=0 occupied=1638
+[correct] d=2 2^12 load=400 ebpf     table_equal=1 kicks=515/515 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^12 load=400 kern     table_equal=1 kicks=515/515 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^12 load=400 enetstl  table_equal=1 kicks=515/515 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^12 load=400 noguard  table_equal=1 kicks=515/515 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[bench] d=2 2^12 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^12 n=1638 kicks=38 dropped=0 occupied=1638
+[correct] d=3 2^12 load=400 ebpf     table_equal=1 kicks=38/38 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=400 kern     table_equal=1 kicks=38/38 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=400 enetstl  table_equal=1 kicks=38/38 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=400 noguard  table_equal=1 kicks=38/38 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^12 load=400 done; table unchanged: yes
+[ref] d=4 slots=2^12 n=1638 kicks=9 dropped=0 occupied=1638
+[correct] d=4 2^12 load=400 ebpf     table_equal=1 kicks=9/9 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=400 kern     table_equal=1 kicks=9/9 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=400 enetstl  table_equal=1 kicks=9/9 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=400 noguard  table_equal=1 kicks=9/9 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^12 load=400 done; table unchanged: yes
+[ref] d=7 slots=2^12 n=1638 kicks=0 dropped=0 occupied=1638
+[correct] d=7 2^12 load=400 ebpf     table_equal=1 kicks=0/0 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=400 kern     table_equal=1 kicks=0/0 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=400 enetstl  table_equal=1 kicks=0/0 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=400 noguard  table_equal=1 kicks=0/0 dropped=0/0 hits=1638/1638 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^12 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^12 n=3276 kicks=2158 dropped=0 occupied=3276
+[correct] d=3 2^12 load=800 ebpf     table_equal=1 kicks=2158/2158 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=800 kern     table_equal=1 kicks=2158/2158 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=800 enetstl  table_equal=1 kicks=2158/2158 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^12 load=800 noguard  table_equal=1 kicks=2158/2158 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^12 load=800 done; table unchanged: yes
+[ref] d=4 slots=2^12 n=3276 kicks=757 dropped=0 occupied=3276
+[correct] d=4 2^12 load=800 ebpf     table_equal=1 kicks=757/757 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=800 kern     table_equal=1 kicks=757/757 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=800 enetstl  table_equal=1 kicks=757/757 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^12 load=800 noguard  table_equal=1 kicks=757/757 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^12 load=800 done; table unchanged: yes
+[ref] d=7 slots=2^12 n=3276 kicks=81 dropped=0 occupied=3276
+[correct] d=7 2^12 load=800 ebpf     table_equal=1 kicks=81/81 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=800 kern     table_equal=1 kicks=81/81 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=800 enetstl  table_equal=1 kicks=81/81 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^12 load=800 noguard  table_equal=1 kicks=81/81 dropped=0/0 hits=3276/3276 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^12 load=800 done; table unchanged: yes
+[ref] d=2 slots=2^16 n=26214 kicks=5765 dropped=2 occupied=26212
+[correct] d=2 2^16 load=400 ebpf     table_equal=1 kicks=5765/5765 dropped=2/2 hits=26212/26214 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^16 load=400 kern     table_equal=1 kicks=5765/5765 dropped=2/2 hits=26212/26214 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^16 load=400 enetstl  table_equal=1 kicks=5765/5765 dropped=2/2 hits=26212/26214 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^16 load=400 noguard  table_equal=1 kicks=5765/5765 dropped=2/2 hits=26212/26214 fresh_hits=0 err=0 -> OK
+[bench] d=2 2^16 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^16 n=26214 kicks=608 dropped=0 occupied=26214
+[correct] d=3 2^16 load=400 ebpf     table_equal=1 kicks=608/608 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=400 kern     table_equal=1 kicks=608/608 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=400 enetstl  table_equal=1 kicks=608/608 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=400 noguard  table_equal=1 kicks=608/608 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^16 load=400 done; table unchanged: yes
+[ref] d=4 slots=2^16 n=26214 kicks=172 dropped=0 occupied=26214
+[correct] d=4 2^16 load=400 ebpf     table_equal=1 kicks=172/172 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=400 kern     table_equal=1 kicks=172/172 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=400 enetstl  table_equal=1 kicks=172/172 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=400 noguard  table_equal=1 kicks=172/172 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^16 load=400 done; table unchanged: yes
+[ref] d=7 slots=2^16 n=26214 kicks=4 dropped=0 occupied=26214
+[correct] d=7 2^16 load=400 ebpf     table_equal=1 kicks=4/4 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=400 kern     table_equal=1 kicks=4/4 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=400 enetstl  table_equal=1 kicks=4/4 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=400 noguard  table_equal=1 kicks=4/4 dropped=0/0 hits=26214/26214 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^16 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^16 n=52428 kicks=37374 dropped=2 occupied=52426
+[correct] d=3 2^16 load=800 ebpf     table_equal=1 kicks=37374/37374 dropped=2/2 hits=52426/52428 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=800 kern     table_equal=1 kicks=37374/37374 dropped=2/2 hits=52426/52428 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=800 enetstl  table_equal=1 kicks=37374/37374 dropped=2/2 hits=52426/52428 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^16 load=800 noguard  table_equal=1 kicks=37374/37374 dropped=2/2 hits=52426/52428 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^16 load=800 done; table unchanged: yes
+[ref] d=4 slots=2^16 n=52428 kicks=10844 dropped=0 occupied=52428
+[correct] d=4 2^16 load=800 ebpf     table_equal=1 kicks=10844/10844 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=800 kern     table_equal=1 kicks=10844/10844 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=800 enetstl  table_equal=1 kicks=10844/10844 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^16 load=800 noguard  table_equal=1 kicks=10844/10844 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^16 load=800 done; table unchanged: yes
+[ref] d=7 slots=2^16 n=52428 kicks=1864 dropped=0 occupied=52428
+[correct] d=7 2^16 load=800 ebpf     table_equal=1 kicks=1864/1864 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=800 kern     table_equal=1 kicks=1864/1864 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=800 enetstl  table_equal=1 kicks=1864/1864 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^16 load=800 noguard  table_equal=1 kicks=1864/1864 dropped=0/0 hits=52428/52428 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^16 load=800 done; table unchanged: yes
+[ref] d=2 slots=2^20 n=419430 kicks=91524 dropped=37 occupied=419393
+[correct] d=2 2^20 load=400 ebpf     table_equal=1 kicks=91524/91524 dropped=37/37 hits=419393/419430 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^20 load=400 kern     table_equal=1 kicks=91524/91524 dropped=37/37 hits=419393/419430 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^20 load=400 enetstl  table_equal=1 kicks=91524/91524 dropped=37/37 hits=419393/419430 fresh_hits=0 err=0 -> OK
+[correct] d=2 2^20 load=400 noguard  table_equal=1 kicks=91524/91524 dropped=37/37 hits=419393/419430 fresh_hits=0 err=0 -> OK
+[bench] d=2 2^20 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^20 n=419430 kicks=8931 dropped=0 occupied=419430
+[correct] d=3 2^20 load=400 ebpf     table_equal=1 kicks=8931/8931 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=400 kern     table_equal=1 kicks=8931/8931 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=400 enetstl  table_equal=1 kicks=8931/8931 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=400 noguard  table_equal=1 kicks=8931/8931 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^20 load=400 done; table unchanged: yes
+[ref] d=4 slots=2^20 n=419430 kicks=2270 dropped=0 occupied=419430
+[correct] d=4 2^20 load=400 ebpf     table_equal=1 kicks=2270/2270 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=400 kern     table_equal=1 kicks=2270/2270 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=400 enetstl  table_equal=1 kicks=2270/2270 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=400 noguard  table_equal=1 kicks=2270/2270 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^20 load=400 done; table unchanged: yes
+[ref] d=7 slots=2^20 n=419430 kicks=87 dropped=0 occupied=419430
+[correct] d=7 2^20 load=400 ebpf     table_equal=1 kicks=87/87 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=400 kern     table_equal=1 kicks=87/87 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=400 enetstl  table_equal=1 kicks=87/87 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=400 noguard  table_equal=1 kicks=87/87 dropped=0/0 hits=419430/419430 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^20 load=400 done; table unchanged: yes
+[ref] d=3 slots=2^20 n=838860 kicks=580759 dropped=4 occupied=838856
+[correct] d=3 2^20 load=800 ebpf     table_equal=1 kicks=580759/580759 dropped=4/4 hits=838856/838860 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=800 kern     table_equal=1 kicks=580759/580759 dropped=4/4 hits=838856/838860 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=800 enetstl  table_equal=1 kicks=580759/580759 dropped=4/4 hits=838856/838860 fresh_hits=0 err=0 -> OK
+[correct] d=3 2^20 load=800 noguard  table_equal=1 kicks=580759/580759 dropped=4/4 hits=838856/838860 fresh_hits=0 err=0 -> OK
+[bench] d=3 2^20 load=800 done; table unchanged: yes
+[ref] d=4 slots=2^20 n=838860 kicks=174998 dropped=0 occupied=838860
+[correct] d=4 2^20 load=800 ebpf     table_equal=1 kicks=174998/174998 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=800 kern     table_equal=1 kicks=174998/174998 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=800 enetstl  table_equal=1 kicks=174998/174998 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=4 2^20 load=800 noguard  table_equal=1 kicks=174998/174998 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[bench] d=4 2^20 load=800 done; table unchanged: yes
+[ref] d=7 slots=2^20 n=838860 kicks=29469 dropped=0 occupied=838860
+[correct] d=7 2^20 load=800 ebpf     table_equal=1 kicks=29469/29469 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=800 kern     table_equal=1 kicks=29469/29469 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=800 enetstl  table_equal=1 kicks=29469/29469 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[correct] d=7 2^20 load=800 noguard  table_equal=1 kicks=29469/29469 dropped=0/0 hits=838860/838860 fresh_hits=0 err=0 -> OK
+[bench] d=7 2^20 load=800 done; table unchanged: yes

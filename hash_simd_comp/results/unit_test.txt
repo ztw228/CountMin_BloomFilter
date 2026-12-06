@@ -1,0 +1,9 @@
+  T1 lanes: 576028 checks
+  T2/T3 equivalence + cuckoo: 10159884 checks
+  T6 d=2: load at first failed walk (500 kicks, mean of 5): ideal 0.4348  xxh32/random keys 0.4517  xxh32/structured keys 0.4456
+  T6 d=3: load at first failed walk (500 kicks, mean of 5): ideal 0.8801  xxh32/random keys 0.8796  xxh32/structured keys 0.8836
+  T6 d=4: load at first failed walk (500 kicks, mean of 5): ideal 0.9568  xxh32/random keys 0.9564  xxh32/structured keys 0.9571
+  T6 d=5: load at first failed walk (500 kicks, mean of 5): ideal 0.9787  xxh32/random keys 0.9794  xxh32/structured keys 0.9795
+  T6 d=6: load at first failed walk (500 kicks, mean of 5): ideal 0.9894  xxh32/random keys 0.9893  xxh32/structured keys 0.9891
+  T6 d=7: load at first failed walk (500 kicks, mean of 5): ideal 0.9928  xxh32/random keys 0.9932  xxh32/structured keys 0.9933
+unit test: 10163008 checks, 0 failures -> PASS
