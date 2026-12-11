@@ -18,6 +18,8 @@
 | Bloom insert（eNetSTL / eBPF） | 0.53× | 0.77× | 0.95× | **1.24×** | k ≥ 6～8 才划算 |
 | Bloom lookup-hit | 0.42× | 0.64× | 0.87× | **1.11×** | k = 8 才贏 |
 | Bloom lookup-miss | 0.40× | 0.47× | 0.59× | 0.73× | **永遠輸**：eBPF 平均只算 1.1～1.7 個雜湊就提早結束 |
+| 單一 API 微基準 set（無 Bloom 工作負載） | 0.99× | 1.44× | 1.56× | **1.89×** | 只呼叫 API 時 k ≥ 3 就贏（見 5.0b） |
+| 單一 API 微基準 test（全 1 bitmap） | 0.84× | 1.48× | 1.91× | **2.45×** | k 個位元一定都讀，沒有提早結束 |
 | CMS（作者原呼叫） | 1.61×* | 0.78× | 1.19× | 1.37× | 原呼叫只更新 k/4 列，偏袒 eNetSTL |
 | CMS（修正 `column_shift`） | 1.51×* | 0.71× | 0.98× | 1.11× | 修正後和 Bloom lookup-hit 幾乎重疊 |
 
@@ -79,6 +81,7 @@ hash_simd_bit/
 │   │       └── bf_{2,4,6,8}.c
 │   └── bpf_kern/
 │       ├── test_hash_simd_bit/test_hash_simd_bit.c   # BPF 單元測試（kfunc vs 純量 eBPF 參考）
+│       ├── test_hash_simd_bit/micro_hsb{.h,_ebpf.c,_enetstl.c}  # 單一 API 微基準（set／test，k = 1～8）
 │       ├── exp_bloom/
 │       │   ├── bf_config.h                    # 共用：bitmap、工作負載、BF_DEFINE_PROGS 產生 ins/hit/miss 程式
 │       │   ├── ebpf_bf.c                      # 純 eBPF：k 次純量 xxh32，查詢提早結束
@@ -90,13 +93,15 @@ hash_simd_bit/
 │   ├── exp_bloom_{ins,hit,miss}.conf          # 5 模式 × k = 2,4,6,8（m = 2^16）
 │   ├── exp_bloom_msweep_{ins,hit,miss}.conf   # eBPF vs eNetSTL，k = 8，m = 2^12～2^23
 │   ├── exp_bloom_testvariant_{hit,miss}.conf  # 消融：gather vs scalar test vs hash-only
-│   └── exp5_countmin_fix.conf                 # CMS：eBPF / eNetSTL（原）/ eNetSTL-fix / Kernel
+│   ├── exp5_countmin_fix.conf                 # CMS：eBPF / eNetSTL（原）/ eNetSTL-fix / Kernel
+│   └── micro_hsb_{set,test}.conf              # 單一 API 微基準：eBPF vs eNetSTL，k = 1～8
 ├── tools/
 │   ├── test_bf_userspace.c                    # 使用者空間逐位元驗證（2,386 萬次比對）+ 誤判率／探測次數
 │   └── analyze.py                             # 彙整 3 輪、畫圖（呼叫 bench_suite/plot_bench.py）、產生 summary.md
 ├── vmware/                                    # VMware 版環境建置與執行腳本（見第 3 節）
 └── results/
     ├── round{1,2,3}/                          # 每輪原始 CSV、log、env.txt、unit_test.log
+    ├── micro_round{1,2,3}/                    # 微基準的 3 輪（2026-12-11 補跑，同一台 VM、同一個核心）
     ├── combined/                              # 3 輪平均的 CSV 與圖
     └── summary.md                             # 全部表格（README 的數字來源）
 ```
@@ -180,6 +185,30 @@ benchmark 工作負載的誤判率與 eBPF 提早結束的平均探測次數（`
 | 4 | 0.221 | 0.235 % | 0.239 % | 1.28 |
 | 6 | 0.313 | 0.091 % | 0.094 % | 1.45 |
 | 8 | 0.393 | 0.057 % | 0.057 % | 1.65 |
+
+### 5.0b 單一 API 微基準（和 popcnt／reduce_simd Phase 1 相同的做法）
+
+只量 API 本身，不含 Bloom 的工作負載：key 是固定的 5-tuple，`src_ip` 每個封包換一個；bitmap 2^16 位元（8 KiB，在 L1 內）；不解析封包。
+
+- `set_kK`：算 k 個雜湊並設定 k 個位元（eBPF：k 次純量 xxh32 + OR；eNetSTL：`bpf_hash_simd_bit_set`）
+- `test_kK`：在**全部是 1** 的 bitmap 上測試 k 個位元，所以 k 個位元一定都會讀，不會提早結束（eNetSTL：`bpf_hash_simd_bit_test`，gather 版）
+
+`configs/micro_hsb_{set,test}.conf`，2026-12-11 補跑 3 輪（`results/micro_round{1,2,3}`），± 是輪間標準差：
+
+| k | set eBPF | set eNetSTL | set 加速 | test eBPF | test eNetSTL | test 加速 |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | 8.1 ± 0.1 | 10.4 ± 0.6 | 0.78× | 7.3 ± 0.2 | 12.5 ± 0.5 | 0.59× |
+| 2 | 11.1 ± 0.2 | 11.2 ± 0.5 | 0.99× | 10.3 ± 0.2 | 12.3 ± 0.1 | 0.84× |
+| 3 | 17.2 ± 0.5 | 13.0 ± 2.3 | 1.32× | 14.1 ± 0.1 | 12.5 ± 0.1 | 1.12× |
+| 4 | 20.2 ± 0.6 | 14.0 ± 3.1 | 1.44× | 18.4 ± 0.9 | 12.4 ± 0.3 | 1.48× |
+| 5 | 24.0 ± 0.6 | 13.2 ± 0.7 | 1.82× | 21.5 ± 0.3 | 13.0 ± 0.7 | 1.66× |
+| 6 | 26.5 ± 0.6 | 17.0 ± 4.5 | 1.56× | 24.3 ± 0.4 | 12.7 ± 0.3 | 1.91× |
+| 7 | 31.1 ± 0.8 | 16.7 ± 2.1 | 1.86× | 27.9 ± 0.6 | 12.7 ± 0.8 | 2.19× |
+| 8 | 34.3 ± 0.6 | 18.2 ± 1.4 | **1.89×** | 31.7 ± 0.5 | 12.9 ± 0.1 | **2.45×** |
+
+- eBPF 每多一個雜湊約 +3.5 ns；eNetSTL 一次算 8 個 lane，test 幾乎固定在 12.5 ns，所以 **k ≥ 3 就贏**。
+- set 的 eNetSTL 有幾格輪間差異較大（k = 4、6 的 ± 3～4.5 ns），趨勢不變。
+- **未解釋的差距**：Bloom NF（5.1）中 eNetSTL 約 30 ns，比微基準多約 17 ns；eBPF 只多約 2 ns（insert k = 8：36.5 vs 34.3 ns）。兩者的差別是 NF 有解析封包、bitmap map 的 value 是 1 MiB、key 是 packed 結構，哪一項造成這 17 ns **尚未查明**。所以 NF 的交叉點（k ≈ 6～8）比微基準（k ≈ 3）晚。
 
 ### 5.1 Bloom Filter：三模式 + 參考
 
@@ -300,6 +329,7 @@ bpf_hash_smid_cnt_u32(element, cm, sizeof(*cm), 8);   // "COLUNM_SHIT 8"
 - **AVX2 未包 `kernel_fpu_begin()/end()`**：與作者及其他組員一致，但在一般核心上這是不安全的（可能破壞使用者行程的 YMM 暫存器）。
 - **CMS 修正版只改了 BPF 呼叫端**，沒有修改作者的 `hash_smid_cnt_u32`；k = 2 的 CMS 走 CRC32C，不在修正範圍。
 - 消融的 scalartest 版是在看到主要結果後才加的；主要表格的 eNetSTL 仍是 gather 版（兩者都有完整數據）。
+- 單一 API 微基準是之後（2026-12-11）才補跑的，和 NF 不是同一次開機量測；微基準與 NF 中 eNetSTL 相差約 17 ns 的原因尚未查明（見 5.0b）。
 
 ---
 

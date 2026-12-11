@@ -24,7 +24,8 @@ PLOT = os.path.join(REPO, "bench_suite", "plot_bench.py")
 CONF_DIRS = [os.path.join(REPO, "hash_simd_bit", "configs"),
              os.path.join(REPO, "bench_suite", "configs")]
 
-EXPS = ["exp5_countmin", "exp5_countmin_fix",
+EXPS = ["micro_hsb_set", "micro_hsb_test",
+        "exp5_countmin", "exp5_countmin_fix",
         "exp_bloom_ins", "exp_bloom_hit", "exp_bloom_miss",
         "exp_bloom_msweep_ins", "exp_bloom_msweep_hit", "exp_bloom_msweep_miss",
         "exp_bloom_testvariant_hit", "exp_bloom_testvariant_miss"]
@@ -94,7 +95,7 @@ def main():
     res = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else
                           os.path.join(REPO, "hash_simd_bit", "results"))
     rounds = sorted(d for d in os.listdir(res)
-                    if d.startswith("round") and os.path.isdir(os.path.join(res, d)))
+                    if d.startswith(("round", "micro_round")) and os.path.isdir(os.path.join(res, d)))
     out = os.path.join(res, "combined")
     os.makedirs(out, exist_ok=True)
     table = {}  # exp -> OrderedDict[(x, mode)] -> (mean, sd, [round means])
@@ -135,7 +136,7 @@ def main():
     speedup_figure(table, out)
 
     # ---------- summary.md ----------
-    lines = [f"# hash_simd_bit results (mean of {len(rounds)} rounds: {', '.join(rounds)})", "",
+    lines = ["# hash_simd_bit results (mean of 3 rounds per experiment: micro_hsb_* use micro_round1-3, all others round1-3)", "",
              "ns/pkt, kern_avg of BPF_PROG_TEST_RUN, 2M pkts x 5 trials per round;",
              "+-: standard deviation between rounds; speedup = eBPF / mode.", ""]
     for exp, data in table.items():

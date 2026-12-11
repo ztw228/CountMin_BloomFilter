@@ -1,7 +1,33 @@
-# hash_simd_bit results (mean of 3 rounds: round1, round2, round3)
+# hash_simd_bit results (mean of 3 rounds per experiment: micro_hsb_* use micro_round1-3, all others round1-3)
 
 ns/pkt, kern_avg of BPF_PROG_TEST_RUN, 2M pkts x 5 trials per round;
 +-: standard deviation between rounds; speedup = eBPF / mode.
+
+## micro_hsb_set
+
+| x | eBPF | eNetSTL | eNetSTL vs eBPF |
+| :-: | :-: | :-: | :-: |
+| 1 | 8.1 +- 0.1 | 10.4 +- 0.6 | 0.78x |
+| 2 | 11.1 +- 0.2 | 11.2 +- 0.5 | 0.99x |
+| 3 | 17.2 +- 0.5 | 13.0 +- 2.3 | 1.32x |
+| 4 | 20.2 +- 0.6 | 14.0 +- 3.1 | 1.44x |
+| 5 | 24.0 +- 0.6 | 13.2 +- 0.7 | 1.82x |
+| 6 | 26.5 +- 0.6 | 17.0 +- 4.5 | 1.56x |
+| 7 | 31.1 +- 0.8 | 16.7 +- 2.1 | 1.86x |
+| 8 | 34.3 +- 0.6 | 18.2 +- 1.4 | 1.89x |
+
+## micro_hsb_test
+
+| x | eBPF | eNetSTL | eNetSTL vs eBPF |
+| :-: | :-: | :-: | :-: |
+| 1 | 7.3 +- 0.2 | 12.5 +- 0.5 | 0.59x |
+| 2 | 10.3 +- 0.2 | 12.3 +- 0.1 | 0.84x |
+| 3 | 14.1 +- 0.1 | 12.5 +- 0.1 | 1.12x |
+| 4 | 18.4 +- 0.9 | 12.4 +- 0.3 | 1.48x |
+| 5 | 21.5 +- 0.3 | 13.0 +- 0.7 | 1.66x |
+| 6 | 24.3 +- 0.4 | 12.7 +- 0.3 | 1.91x |
+| 7 | 27.9 +- 0.6 | 12.7 +- 0.8 | 2.19x |
+| 8 | 31.7 +- 0.5 | 12.9 +- 0.1 | 2.45x |
 
 ## exp5_countmin
 
